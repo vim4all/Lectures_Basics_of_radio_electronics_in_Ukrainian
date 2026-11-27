@@ -293,7 +293,9 @@ def prepare(nb):
             if src.startswith('**Підключення бібліотек.**'):              # topic setup: leave out
                 skip_next_code = True
                 continue
-            if '.ipynb)' in src and '<p style="text-align: center;">' in src:   # links to other notebooks
+            if '.ipynb)' in src or '](README.md)' in src:                   # footer: links to other notebooks
+                # must go before html_to_markdown, which turns every </div> into \elboxend
+                src = re.sub(r'<div align="center">.*?</div>', '', src, flags=re.S)
                 src = re.sub(r'<p style="text-align: center;">.*?</p>', '', src, flags=re.S)
             c.source = html_to_markdown(src)
         elif c.cell_type == 'code':

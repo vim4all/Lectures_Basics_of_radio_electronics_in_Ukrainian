@@ -1,7 +1,7 @@
-"""Check the lecture notebooks.
+"""Check the lecture and lab notebooks (the same script in every course repo).
 
 1. Every internal link ``[..](#anchor)`` points to an existing ``<a class="anchor" id="anchor">``,
-   no anchor id is used twice, and every link to another topic ``[..](Тема_NN_….ipynb)`` points to an existing file.
+   no anchor id is used twice, and every link to another notebook or Markdown file (``[..](….ipynb)``, ``[..](….md)``) points to an existing file.
 2. (unless --no-exec) every notebook executes top to bottom without errors,
    including errors swallowed by ipywidgets.interact and shown inside the widget.
 
@@ -9,6 +9,7 @@ Usage:
     python tools/check_notebooks.py            # links + execution
     python tools/check_notebooks.py --no-exec  # links only (fast)
     python tools/check_notebooks.py --inplace  # also save executed outputs into the notebooks
+    python tools/check_notebooks.py 03 Лб1    # only notebooks whose name contains the given text
 
 Set CHECK_KERNEL=<kernel name> to execute with a kernel other than python3.
 """
@@ -21,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NOTEBOOKS = sorted(glob.glob(str(ROOT / "Тема_*.ipynb")))
+NOTEBOOKS = [p for pat in ("Тема_*.ipynb", "Лекція_*.ipynb", "Лб*.ipynb") for p in sorted(glob.glob(str(ROOT / pat)))]
 
 
 def check_links(path):
@@ -31,7 +32,7 @@ def check_links(path):
     links = set(re.findall(r"\]\(#([^)]+)\)", text))
     problems = [f"broken link #{l}" for l in sorted(links - set(anchors))]
     problems += [f"duplicate anchor #{a}" for a in sorted({a for a in anchors if anchors.count(a) > 1})]
-    problems += [f"broken link {f}" for f in sorted(set(re.findall(r"\]\(([^)#]+\.ipynb)\)", text)))
+    problems += [f"broken link {f}" for f in sorted(set(re.findall(r"\]\(([^)#:]+\.(?:ipynb|md))\)", text)))
                  if not (ROOT / f).exists()]
     return problems
 
@@ -39,15 +40,22 @@ def check_links(path):
 def execute(path, inplace):
     import nbformat
     from nbclient import NotebookClient
-    from nbclient.exceptions import CellExecutionError
+    from nbclient.exceptions import CellExecutionError, CellTimeoutError
 
-    nb = nbformat.read(path, as_version=4)
-    client = NotebookClient(nb, timeout=600, kernel_name=os.environ.get("CHECK_KERNEL", "python3"),
-                            resources={"metadata": {"path": str(ROOT)}}, store_widget_state=True)
-    try:
-        client.execute()
-    except CellExecutionError as e:
-        return [str(e).splitlines()[-1] if str(e) else "cell execution error"]
+    for attempt in range(3):   # nbclient occasionally loses the kernel reply after a widget cell — retry
+        nb = nbformat.read(path, as_version=4)
+        client = NotebookClient(nb, timeout=600, kernel_name=os.environ.get("CHECK_KERNEL", "python3"),
+                                resources={"metadata": {"path": str(ROOT)}}, store_widget_state=True,
+                                record_timing=False)   # no per-cell timestamps in saved notebooks
+        try:
+            client.execute()
+            break
+        except CellTimeoutError:
+            continue
+        except CellExecutionError as e:
+            return [" | ".join(str(e).strip().splitlines()[-3:]) if str(e) else "cell execution error"]
+    else:
+        return ["execution kept timing out"]
 
     # interact() catches exceptions and shows them inside the widget, so look there too
     problems = []
@@ -72,16 +80,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-exec", action="store_true")
     ap.add_argument("--inplace", action="store_true")
+    ap.add_argument("only", nargs="*", help="check only notebooks whose file name contains one of these strings")
     args = ap.parse_args()
 
     failed = False
     for path in NOTEBOOKS:
         name = Path(path).name
+        if args.only and not any(s in name for s in args.only):
+            continue
         problems = check_links(path)
         if not args.no_exec:
             problems += execute(path, args.inplace)
         for p in problems:
             print(f"FAIL {name}: {p}")
+            if os.environ.get("GITHUB_ACTIONS"):   # shown on the run page (and in the API) without opening the log
+                print(f"::error title={name}::{p}".replace("%", "%25").replace("\r", "%0D"), flush=True)
         if problems:
             failed = True
         else:

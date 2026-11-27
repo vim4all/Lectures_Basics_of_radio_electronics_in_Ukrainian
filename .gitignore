@@ -1,8 +1,22 @@
-/.ipynb_checkpoints/Основи радіотехніки-checkpoint.ipynb
-temp
-/.ipynb_checkpoints
-__pycache__/
+# Jupyter
+.ipynb_checkpoints/
 
-# compiled PDFs are published as GitHub Release assets (tools/regenerate_pdfs.py)
+# Python
+__pycache__/
+*.pyc
+
+# Local scratch and assistant config - not part of the course material
+temp/
+.claude/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Compiled PDFs are published as GitHub Release assets (tools/regenerate_pdfs.py), not tracked in git
 pdf/
 *.pdf
+
+# Local copies of the workflow files (the real ones live in .github/workflows/)
+/notebooks.yml
+/release-pdfs.yml
