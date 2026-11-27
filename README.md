@@ -19,6 +19,15 @@
 
 ---
 
+> [!NOTE]
+> **🇬🇧 In English: Basics of Radio Electronics.** An interactive course on circuit analysis and signals in 16 Jupyter notebooks (two semesters), taught in Ukrainian at Chernihiv Polytechnic National University by Bohdan Pakhaliuk, PhD.
+>
+> **Topics:** Kirchhoff's laws, nodal and mesh analysis, Thévenin and superposition, the phasor method, power and resonance, mutual inductance and two-port networks, three-phase circuits, transients (classical and Laplace methods, second-order circuits), transmission lines, signals, Fourier series and transforms, correlation and modulation.
+>
+> **Inside:** formulas with derivations, schematics drawn with SchemDraw, interactive plots with sliders, SPICE simulation in PySpice + ngspice, symbolic calculation in SymPy.
+>
+> Open any notebook in your browser with the **Binder** or **Colab** badge above (nothing to install), or download the **PDF** versions from the [latest release](https://github.com/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian/releases/latest). The notebooks are free to reuse under [CC BY 4.0](LICENSE).
+
 **Викладач:** Пахалюк Богдан Петрович, доктор філософії
 
 **Дисципліна:** Основи радіоелектроніки (2 семестри, 16 тем)

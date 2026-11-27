@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+type: software
+title: "Основи радіоелектроніки (Basics of Radio Electronics)"
+abstract: "An interactive course on circuit analysis and signals in 16 Jupyter notebooks (two semesters), in Ukrainian. Topics: Kirchhoff's laws, nodal and mesh analysis, Thévenin and superposition, the phasor method, power and resonance, mutual inductance and two-port networks, three-phase circuits, transients (classical and Laplace methods, second-order circuits), transmission lines, signals, Fourier series and transforms, correlation and modulation."
+authors:
+  - family-names: Pakhaliuk
+    given-names: Bohdan
+    orcid: "https://orcid.org/0000-0002-2303-5084"
+    affiliation: "Chernihiv Polytechnic National University"
+version: v1.0.0
+date-released: "2026-10-11"
+license: CC-BY-4.0
+repository-code: "https://github.com/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian"
+keywords:
+  - "circuit analysis"
+  - "radio electronics"
+  - "Kirchhoff's laws"
+  - "Laplace transform"
+  - "Fourier transform"
+  - "transmission lines"
+  - "Jupyter"
+  - "PySpice"
+  - "SymPy"
+  - "Ukrainian"
