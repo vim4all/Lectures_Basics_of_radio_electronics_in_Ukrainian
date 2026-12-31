@@ -9,6 +9,7 @@
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian/HEAD)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian)
 [![PDF](https://img.shields.io/badge/PDF-завантажити-B31B1B?logo=adobeacrobatreader&logoColor=white)](https://github.com/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian/releases/latest)
+[![Відеолекції](https://img.shields.io/badge/Відеолекції-16-FF0000?logo=youtube&logoColor=white)](https://vim4all.github.io/video/basics/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25606391.svg)](https://doi.org/10.5281/zenodo.25606391)
 [![Check notebooks](https://github.com/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian/actions/workflows/notebooks.yml/badge.svg)](https://github.com/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian/actions/workflows/notebooks.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -27,6 +28,8 @@
 >
 > **Inside:** formulas with derivations, schematics drawn with SchemDraw, interactive plots with sliders, SPICE simulation in PySpice + ngspice, symbolic calculation in SymPy.
 >
+> **Video:** [16 video lectures](https://vim4all.github.io/video/basics/) in Ukrainian, with chapters.
+>
 > Open any notebook in your browser with the **Binder** or **Colab** badge above (nothing to install), or download the **PDF** versions from the [latest release](https://github.com/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian/releases/latest). The notebooks are free to reuse under [CC BY 4.0](LICENSE).
 
 **Викладач:** Пахалюк Богдан Петрович, доктор філософії
@@ -39,6 +42,7 @@
 
 Кожна тема — окремий Jupyter-зошит, який можна відкрити й виконати незалежно від інших. Одна тема може тривати кілька лекцій.
 
+- 🎬 **[Відеолекції](https://vim4all.github.io/video/basics/)**: 16 відео з розділами, посилання є і в таблиці змісту нижче
 - 📖 **Теорія** з формулами та виведеннями
 - 🔌 **Схеми**, побудовані кодом у [SchemDraw](https://schemdraw.readthedocs.io/) з умовними позначеннями за ДСТУ
 - 🔬 **Інтерактивні графіки**: змінюйте параметри повзунками й одразу бачте результат
